@@ -1,0 +1,6 @@
+{
+  "name": "The Wachter Table",
+  "site": "https://jonas-recipes.kyburz.dev",
+  "imports": true,
+  "runner": "http://wachter-claude-runner:8080"
+}
