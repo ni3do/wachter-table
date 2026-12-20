@@ -1,24 +1,11 @@
 # The Wachter Table
 
-Jonas Wachter's recipe book — live at [https://jonas-recipes.kyburz.dev](https://jonas-recipes.kyburz.dev).
+Public cookbook: <https://jonas-recipes.kyburz.dev>. This repository owns the edition settings, recipes, and recipe photos. Shared application code lives in [`ni3do/cookbook-engine`](https://github.com/ni3do/cookbook-engine). Jarvis infrastructure lives in `ni3do/k-lab`.
 
-This repo is a twin of [The Kyburz Table](https://github.com/ni3do/cookbook-website) (Simon's cookbook). Same stack and import sidecar; empty recipe book ready for Jonas.
+## Add a recipe
 
-## Recipes
+1. Add `src/content/recipes/<slug>.md` and its photo under `public/images/recipes/`. Use a lowercase hyphenated slug and credit your source. Use `title`, `image`, `author`, `prep_time`, `cook_time`, and `servings` in the frontmatter. Use metric quantities in backticks under `## Ingredients` and a numbered list under `## Steps`.
+2. Open a PR against `main`. The **Jarvis release** check builds the edition and validates all recipe frontmatter against the shared engine’s `src/content/config.ts` schema. Check the CI result before merging.
+3. After merge, watch **Jarvis release** publish and verify `/recipes/<slug>` on the public site. No Jarvis access is needed.
 
-- Markdown recipes live in `src/content/recipes/`
-- Recipe images live in `public/images/recipes/`
-- Add recipes by PR, or via `/api/import` when the `claude-runner` sidecar is deployed (see `docker-compose.yml` and `AGENTS.md`)
-
-## Stack
-
-Astro SSR + SQLite (ratings/comments) + optional Claude Code import sidecar that opens PRs against this repo.
-
-## Local
-
-```bash
-npm install
-npm run dev
-```
-
-For import flow: `cp .env.example .env`, set `GITHUB_TOKEN`, then `docker compose up --build`.
+This edition follows the shared-engine revision already deployed by Kyburz Table. Hosted CI checks for shared-engine updates on a staggered schedule. `/cookbook-release.json` identifies the served engine and content revisions. Browser submissions are enabled.
